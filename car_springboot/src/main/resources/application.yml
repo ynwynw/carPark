@@ -1,0 +1,79 @@
+server:
+  port: 9090
+
+# 数据库配置
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: root
+    url: jdbc:mysql://localhost:3306/carpark?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&serverTimezone=GMT%2b8&allowPublicKeyRetrieval=true
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+# 配置mybatis实体和xml映射
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath:mapper/*.xml
+
+fileBaseUrl: http://localhost:${server.port}
+
+# 邮件服务器配置
+mail:
+  smtp:
+    # 邮件服务器主机地址
+    host: smtp.qq.com
+    # 邮件服务器端口号
+    port: 465
+    # 邮件发送账号（QQ邮箱地址）
+    username: 931708230@qq.com
+    # 邮件发送授权码（非邮箱密码）
+    password: xxx
+    # 邮件发送方地址（通常与username一致）
+    from: 931708230@qq.com
+
+# 支付宝沙箱配置
+alipay:
+  # 是否启用沙箱环境
+  sandbox-enabled: true
+  # 沙箱环境配置
+  sandbox:
+    # 沙箱网关地址
+    gateway-url: https://openapi-sandbox.dl.alipaydev.com/gateway.do
+    # 沙箱应用ID（需要替换为实际的沙箱应用ID）
+    app-id: xxx
+    # 商户私钥（需要替换为实际的私钥）
+    private-key: xxx
+    # 支付宝公钥（需要替换为实际的公钥）
+    alipay-public-key: xxx
+    # 签名类型
+    sign-type: RSA2
+    # 字符编码
+    charset: UTF-8
+    # 返回格式
+    format: json
+    # 同步回调地址（支付完成后跳转）
+    return-url: http://localhost:5173/manager/person
+    # 异步通知地址（支付宝服务器通知）
+    notify-url: https://095a-117-40-88-164.ngrok-free.app/alipay/notify
+  # 生产环境配置
+  production:
+    gateway-url: https://openapi.alipay.com/gateway.do
+    app-id:
+    private-key:
+    alipay-public-key:
+    sign-type: RSA2
+    charset: UTF-8
+    format: json
+    return-url:
+    notify-url:
+
+# 百度AI配置
+bai-du:
+  app-id: xxx
+  api-key: xxx
+  access-key-secret: xxx
